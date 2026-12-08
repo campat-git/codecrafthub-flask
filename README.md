@@ -48,6 +48,8 @@ The server replies with a **response**, which contains some data and a **status 
   - the status must be one of the three allowed values
 - **Helpful error messages:** every error is returned as JSON that explains what went wrong
 - **Safe saving:** data is written to a temporary file first, so a crash can't corrupt `courses.json`
+- **Works with a browser front end:** CORS headers let a web page on another address call the API, e.g. the [CodeCraftHub Course Dashboard](https://github.com/campat-git/codecrafthub-course-dashboard)
+- **Network access:** the server listens on all network interfaces, so other computers on your network can reach it
 - **Beginner-friendly code:** a single file with comments throughout
 - **Ready-made tests:** a copy-and-paste testing guide and an automated test script
 

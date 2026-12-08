@@ -28,6 +28,17 @@ VALID_STATUSES = ["Not Started", "In Progress", "Completed"]
 REQUIRED_FIELDS = ["name", "description", "target_date", "status"]
 
 
+# Allow a front end running on a different address (e.g. http://localhost:8000)
+# to call this API from the browser. Browsers block these "cross-origin" requests
+# unless the server sends these CORS headers. after_request runs for every response.
+@app.after_request
+def add_cors_headers(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    return response
+
+
 # Our own error type for problems reading or writing courses.json.
 # Raising it anywhere sends a 500 response (see the error handlers below).
 class DataFileError(Exception):
@@ -318,4 +329,6 @@ if __name__ == "__main__":
         raise SystemExit(1)
     print(f"Data will be stored in: {DATA_FILE}")
     print(f"API is available at: http://localhost:{PORT}")
-    app.run(port=PORT)
+    # host="0.0.0.0" lets other computers on your network reach the API,
+    # not just this one. Use host="127.0.0.1" to allow this computer only.
+    app.run(host="0.0.0.0", port=PORT)
